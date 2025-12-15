@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Book - Eighty-Five Shop</title>
+    <meta name="description" content="Documentation and User Guide for Eighty-Five Shop E-Commerce System">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.6.6/css/flag-icons.min.css" />
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 text-slate-700 antialiased">
+
+    <!-- Mobile Header -->
+    <div
+        class="lg:hidden fixed top-0 w-full bg-white border-b border-gray-200 z-50 px-4 py-3 flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-2">
+            <span class="bg-brand-600 text-white p-1.5 rounded-lg">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            </span>
+            <h1 class="font-bold text-lg text-slate-800">85 Shop Docs</h1>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 text-gray-600 hover:bg-gray-100 rounded-md">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay"
+        class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm transition-opacity"></div>
+
+    <div class="flex min-h-screen pt-16 lg:pt-0">
+        <!-- Sidebar -->
+        <aside id="sidebar"
+            class="fixed top-0 left-0 z-50 h-screen w-72 bg-white border-r border-gray-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="bg-brand-600 text-white p-2 rounded-xl shadow-lg shadow-brand-500/30">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    </span>
+                    <div>
+                        <h1 class="font-bold text-xl text-slate-900 tracking-tight">85 Shop</h1>
+                        <p class="text-xs text-slate-500 font-medium tracking-wide uppercase">Documentation</p>
+                    </div>
+                </div>
+                <button id="close-sidebar" class="lg:hidden text-gray-500 hover:bg-gray-100 p-1 rounded">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Language Switcher -->
+            <div class="px-6 py-4 border-b border-gray-100">
+                <div class="flex bg-gray-100 rounded-lg p-1 gap-1">
+                    <button
+                        class="lang-btn flex-1 py-2 rounded-md transition-all text-slate-400 hover:bg-white hover:text-slate-600 hover:shadow-sm"
+                        data-lang="en" aria-label="English">
+                        <span class="fi fi-us rounded-sm text-lg"></span>
+                    </button>
+                    <button
+                        class="lang-btn flex-1 py-2 rounded-md transition-all text-slate-400 hover:bg-white hover:text-slate-600 hover:shadow-sm"
+                        data-lang="id" aria-label="Indonesia">
+                        <span class="fi fi-id rounded-sm text-lg"></span>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto p-4 space-y-1 custom-scrollbar">
+                <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-2"
+                    data-i18n="nav_getting_started">Getting Started</p>
+                <a href="#intro"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span data-i18n="nav_intro">Introduction</span>
+                </a>
+                <a href="#features"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span data-i18n="nav_features">Features</span>
+                </a>
+                <a href="#requirements"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                    <span data-i18n="nav_req">Requirements</span>
+                </a>
+                <a href="#installation"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span data-i18n="nav_install">Installation</span>
+                </a>
+
+                <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-6"
+                    data-i18n="nav_config">Configuration</p>
+                <a href="#credentials"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="key" class="w-4 h-4"></i>
+                    <span data-i18n="nav_creds">Admin Credentials</span>
+                </a>
+                <a href="#structure"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="folder-tree" class="w-4 h-4"></i>
+                    <span data-i18n="nav_structure">Project Structure</span>
+                </a>
+                <a href="#usage"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                    <span data-i18n="nav_usage">Usage Guide</span>
+                </a>
+
+                <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-6"
+                    data-i18n="nav_advanced">Advanced Guides</p>
+                <a href="#footer-setup"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="layout-template" class="w-4 h-4"></i>
+                    <span data-i18n="nav_footer">Modern Footer</span>
+                </a>
+                <a href="#highlights-collections"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="grid" class="w-4 h-4"></i>
+                    <span data-i18n="nav_highlights">Highlights & Collections</span>
+                </a>
+                <a href="#slider-guide"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="gallery-horizontal" class="w-4 h-4"></i>
+                    <span data-i18n="nav_slider">Auto Slider</span>
+                </a>
+                <a href="#wishlist-currency"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="heart" class="w-4 h-4"></i>
+                    <span data-i18n="nav_wishlist">Wishlist & Currency</span>
+                </a>
+                <a href="#performance"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                    <span data-i18n="nav_perf">Performance</span>
+                </a>
+                <a href="#troubleshooting"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                    <span data-i18n="nav_trouble">Troubleshooting</span>
+                </a>
+
+                <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-6"
+                    data-i18n="nav_other">Other</p>
+                <a href="#roadmap"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="map" class="w-4 h-4"></i>
+                    <span data-i18n="nav_roadmap">Roadmap & Todo</span>
+                </a>
+                <a href="#security"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="shield" class="w-4 h-4"></i>
+                    <span data-i18n="nav_security">Security</span>
+                </a>
+                <a href="#support"
+                    class="sidebar-nav-link flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
+                    <i data-lucide="life-buoy" class="w-4 h-4"></i>
+                    <span data-i18n="nav_support">Credits & Support</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-gray-100">
+                <div class="bg-gray-50 rounded-xl p-4">
+                    <p class="text-xs text-gray-500 text-center">Version 1.0.0</p>
+                    <p class="text-xs text-gray-400 text-center mt-1">&copy; 2025 Eighty-Five Shop</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 lg:ml-80 min-h-screen">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 lg:px-12 lg:py-16 space-y-12 lg:space-y-16">
+
+                <!-- Hero Section -->
+                <section id="intro" class="fade-in section-padding relative">
+                    <div
+                        class="absolute -top-20 -left-20 w-64 h-64 bg-brand-50 rounded-full filter blur-3xl opacity-60">
+                    </div>
+                    <div class="relative">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-sm font-medium mb-6">
+                            <span class="relative flex h-2 w-2">
+                                <span
+                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                            </span>
+                            Documentation
+                        </div>
+
+                        <div data-lang-en>
+                            <h1
+                                class="text-4xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+                                Eighty-Five Shop <br>
+                                <span
+                                    class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-500">Manual
+                                    Book</span>
+                            </h1>
+                            <p class="text-xl text-slate-600 leading-relaxed max-w-2xl">
+                                A complete e-commerce system for selling T-shirts built with CodeIgniter 3, MySQL, and
+                                Bootstrap 5.
+                            </p>
+                            <div class="mt-8 flex gap-4">
+                                <a href="#installation"
+                                    class="bg-brand-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-500/25">Get
+                                    Started</a>
+                                <a href="#features"
+                                    class="bg-white text-slate-700 border border-gray-200 px-6 py-3 rounded-xl font-semibold hover:bg-gray-50 transition-colors">Explore
+                                    Features</a>
+                            </div>
+                        </div>
+
+                        <div data-lang-id style="display: none;">
+                            <h1
+                                class="text-4xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+                                Eighty-Five Shop <br>
+                                <span
+                                    class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-500">Buku
+                                    Panduan</span>
+                            </h1>
+                            <p class="text-xl text-slate-600 leading-relaxed max-w-2xl">
+                                Sistem e-commerce lengkap untuk penjualan T-shirt yang dibangun dengan CodeIgniter 3,
+                                MySQL, dan
+                                Bootstrap 5.
+                            </p>
+                            <div class="mt-8 flex gap-4">
+                                <a href="#installation"
+                                    class="bg-brand-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-500/25">Mulai
+                                    Sekarang</a>
+                                <a href="#features"
+                                    class="bg-white text-slate-700 border border-gray-200 px-6 py-3 rounded-xl font-semibold hover:bg-gray-50 transition-colors">Lihat
+                                    Fitur</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <hr class="border-gray-100">
+
+                <!-- Features Section -->
+                <section id="features" class="fade-in section-padding">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+                        <i data-lucide="star" class="text-brand-500"></i>
+                        <span data-i18n="nav_features"></span>Features</span>
+                    </h2>
+
+                    <!-- EN Features -->
+                    <div class="grid md:grid-cols-2 gap-8" data-lang-en>
+                        <div
+                            class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                                <span class="bg-indigo-50 text-indigo-600 p-2 rounded-lg"><i data-lucide="layout"
+                                        class="w-5 h-5"></i></span>
+                                Frontend
+                            </h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Hero banner and featured products
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Product catalog with filters
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Product detail with variations
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Shopping cart & Checkout
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    User authentication
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div
+                            class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                                <span class="bg-purple-50 text-purple-600 p-2 rounded-lg"><i data-lucide="settings"
+                                        class="w-5 h-5"></i></span>
+                                Admin Panel
+                            </h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Admin dashboard with statistics
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Product & Category CRUD
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Variant management (size, color)
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Order management with status
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- ID Features -->
+                    <div class="grid md:grid-cols-2 gap-8" data-lang-id style="display: none;">
+                        <div
+                            class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                                <span class="bg-indigo-50 text-indigo-600 p-2 rounded-lg"><i data-lucide="layout"
+                                        class="w-5 h-5"></i></span>
+                                Frontend
+                            </h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Banner Hero dan produk unggulan
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Katalog produk dengan filter
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Detail produk dengan variasi
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Keranjang belanja & Checkout
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Otentikasi pengguna
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div
+                            class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                                <span class="bg-purple-50 text-purple-600 p-2 rounded-lg"><i data-lucide="settings"
+                                        class="w-5 h-5"></i></span>
+                                Panel Admin
+                            </h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Dashboard admin dengan statistik
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    CRUD Produk & Kategori
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Manajemen varian (ukuran, warna)
+                                </li>
+                                <li class="flex items-start gap-2 text-slate-600">
+                                    <i data-lucide="check" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
+                                    Manajemen pesanan dengan status
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Requirements -->
+                <section id="requirements" class="fade-in section-padding">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6" data-i18n="nav_req">Requirements</h2>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-6">
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <li class="flex items-center gap-3">
+                                <span class="bg-white p-2 rounded-lg shadow-sm text-amber-600 font-bold">PHP</span>
+                                <span class="text-slate-700 font-medium">7.2 or higher</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="bg-white p-2 rounded-lg shadow-sm text-amber-600 font-bold">MySQL</span>
+                                <span class="text-slate-700 font-medium">5.7 or higher</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="bg-white p-2 rounded-lg shadow-sm text-amber-600 font-bold">Server</span>
+                                <span class="text-slate-700 font-medium">Apache / Nginx</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span class="bg-white p-2 rounded-lg shadow-sm text-amber-600 font-bold">CI</span>
+                                <span class="text-slate-700 font-medium">CodeIgniter 3.1.13</span>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Installation -->
+                <section id="installation" class="fade-in section-padding">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+                        <i data-lucide="download" class="text-brand-500"></i>
+                        <span data-i18n="nav_install"></span>Installation Steps</span>
+                    </h2>
+
+                    <!-- EN Install -->
+                    <div class="space-y-10" data-lang-en>
+                        <!-- Step 1 -->
+                        <div class="relative pl-4 sm:pl-8 border-l-2 border-gray-200">
+                            <div
+                                class="absolute -left-[11px] top-0 w-6 h-6 bg-brand-600 rounded-full border-4 border-white shadow-sm flex items-center justify-center">
+                                <span class="w-2 h-2 bg-white rounded-full"></span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">1. Clone Project</h3>
+                            <pre
+                                class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-sm"><code class="language-bash">cd "D:\laragon\www\eighty-five shop"</code></pre>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative pl-4 sm:pl-8 border-l-2 border-gray-200">
+                            <div
+                                class="absolute -left-[11px] top-0 w-6 h-6 bg-brand-600 rounded-full border-4 border-white shadow-sm">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">2. Database Setup</h3>
+                            <div class="prose prose-slate max-w-none text-slate-600 mb-4">
+                                <p>Create database and import the schema.</p>
+                            </div>
+                            <div class="space-y-3">
+                                <pre
+                                    class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-sm"><code class="language-sql">CREATE DATABASE eightyfive_shop;</code></pre>
+                                <pre
+                                    class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-sm"><code class="language-bash">mysql -u root -p eightyfive_shop < database_schema.sql</code></pre>
+                            </div>
+                            <div class="mt-4 bg-blue-50 text-blue-700 px-4 py-3 rounded-lg text-sm">
+                                <span class="font-bold">Tip:</span> You can also import `database_schema.sql` via
+                                phpMyAdmin.
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative pl-4 sm:pl-8 border-l-2 border-gray-200">
+                            <div
+                                class="absolute -left-[11px] top-0 w-6 h-6 bg-brand-600 rounded-full border-4 border-white shadow-sm">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">3. Configure Database</h3>
+                            <p class="text-slate-600 mb-2">Edit <code
+                                    class="text-pink-600 bg-pink-50 px-1 py-0.5 rounded">application/config/database.php</code>
+                            </p>
+                            <pre class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-sm"><code class="language-php">$db['default'] = array(
+    'hostname' => 'localhost',
+    'username' => 'root',  // Your MySQL username
+    'password' => '',      // Your MySQL password
+    'database' => 'eightyfive_shop',
+    'dbdriver' => 'mysqli',
+    // ... other settings
+);</code></pre>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="relative pl-4 sm:pl-8 border-l-2 border-gray-200">
+                            <div
+                                class="absolute -left-[11px] top-0 w-6 h-6 bg-brand-600 rounded-full border-4 border-white shadow-sm">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">4. Configure Base URL</h3>
+                            <p class="text-slate-600 mb-2">Edit <code
+                                    class="text-pink-600 bg-pink-50 px-1 py-0.5 rounded">application/config/config.php</code>
+                            </p>
+                            <pre
+                                class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-sm"><code class="language-php">$config['base_url'] = 'http://localhost/eighty-five%20shop/';</code></pre>
+                        </div>
+
+                        <!-- Step 5 & 6 -->
+                        <div class="relative pl-4 sm:pl-8 border-l-2 border-gray-200">
+                            <div
+                                class="absolute -left-[11px] top-0 w-6 h-6 bg-brand-600 rounded-full border-4 border-white shadow-sm">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">5. Permissions & Directories</h3>
+                            <p class="text-slate-600 mb-4">Ensure these directories exist and are writable:</p>
+                        </div>
+                    </div>
+
+                    <!-- ID Install -->
+                    <div class="space-y-10" data-lang-id style="display: none;">
+                        <!-- Step 1 -->
+                        <div class="relative pl-4 sm:pl-8 border-l-2 border-gray-200">
+                            <div
+                                class="absolute -left-[11px] top-0 w-6 h-6 bg-brand-600 rounded-full border-4 border-white shadow-sm flex items-center justify-center">
+                                <span class="w-2 h-2 bg-white rounded-full"></span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">1. Clone Project</h3>
+                            <pre
+                                class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-sm"><code class="language-bash">cd "D:\laragon\www\eighty-five shop"</code></pre>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative pl-4 sm:pl-8 border-l-2 border-gray-200">
+                            <div
+                                class="absolute -left-[11px] top-0 w-6 h-6 bg-brand-600 rounded-full border-4 border-white shadow-sm">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">2. Setup Database</h3>
+                            <div class="prose prose-slate max-w-none text-slate-600 mb-4">
+                                <p>Buat database baru dan import strukturnya.</p>
+                            </div>
+                            <div class="space-y-3">
+                                <pre
+                                    class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-sm"><code class="language-sql">CREATE DATABASE eightyfive_shop;</code></pre>
+                                <pre
+                                    class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-sm"><code class="language-bash">mysql -u root -p eightyfive_shop < database_schema.sql</code></pre>
+                            </div>
+                            <div class="mt-4 bg-blue-50 text-blue-700 px-4 py-3 rounded-lg text-sm">
+                                <span class="font-bold">Tips:</span> Anda juga bisa mengimpor `database_schema.sql`
+                                melalui phpMyAdmin.
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative pl-4 sm:pl-8 border-l-2 border-gray-200">
+                            <div
+                                class="absolute -left-[11px] top-0 w-6 h-6 bg-brand-600 rounded-full border-4 border-white shadow-sm">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">3. Konfigurasi Database</h3>
+                            <p class="text-slate-600 mb-2">Edit file <code
+                                    class="text-pink-600 bg-pink-50 px-1 py-0.5 rounded">application/config/database.php</code>
+                            </p>
+                            <pre class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-sm"><code class="language-php">$db['default'] = array(
+    'hostname' => 'localhost',
+    'username' => 'root',  // Username MySQL Anda
+    'password' => '',      // Password MySQL Anda
+    'database' => 'eightyfive_shop',
+    'dbdriver' => 'mysqli',
+    // ... pengaturan lainnya
+);</code></pre>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="relative pl-4 sm:pl-8 border-l-2 border-gray-200">
+                            <div
+                                class="absolute -left-[11px] top-0 w-6 h-6 bg-brand-600 rounded-full border-4 border-white shadow-sm">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">4. Konfigurasi Base URL</h3>
+                            <p class="text-slate-600 mb-2">Edit file <code
+                                    class="text-pink-600 bg-pink-50 px-1 py-0.5 rounded">application/config/config.php</code>
+                            </p>
+                            <pre
+                                class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-sm"><code class="language-php">$config['base_url'] = 'http://localhost/eighty-five%20shop/';</code></pre>
+                        </div>
+
+                        <!-- Step 5 & 6 -->
+                        <div class="relative pl-4 sm:pl-8 border-l-2 border-gray-200">
+                            <div
+                                class="absolute -left-[11px] top-0 w-6 h-6 bg-brand-600 rounded-full border-4 border-white shadow-sm">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">5. Izin & Direktori</h3>
+                            <p class="text-slate-600 mb-4">Pastikan direktori berikut tersedia dan memiliki izin tulis
+                                (writable):</p>
+                        </div>
+                    </div>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3" data-lang-en>
+                        <li class="bg-gray-100 p-3 rounded-lg text-sm text-gray-700 font-mono">application/cache/</li>
+                        <li class="bg-gray-100 p-3 rounded-lg text-sm text-gray-700 font-mono">application/logs/</li>
+                        <li class="bg-gray-100 p-3 rounded-lg text-sm text-gray-700 font-mono">assets/images/products/
+                        </li>
+                        <li class="bg-gray-100 p-3 rounded-lg text-sm text-gray-700 font-mono">assets/images/banners/
+                        </li>
+                    </ul>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3" data-lang-id style="display: none;">
+                        <li class="bg-gray-100 p-3 rounded-lg text-sm text-gray-700 font-mono">application/cache/</li>
+                        <li class="bg-gray-100 p-3 rounded-lg text-sm text-gray-700 font-mono">application/logs/</li>
+                        <li class="bg-gray-100 p-3 rounded-lg text-sm text-gray-700 font-mono">assets/images/products/
+                        </li>
+                        <li class="bg-gray-100 p-3 rounded-lg text-sm text-gray-700 font-mono">assets/images/banners/
+                        </li>
+                    </ul>
+            </div>
+            </section>
+
+            <!-- Credentials -->
+            <section id="credentials" class="fade-in section-padding">
+                <div
+                    class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-8 text-white shadow-xl relative overflow-hidden card-hover">
+                    <div class="absolute top-0 right-0 p-10 bg-white/5 rounded-full blur-3xl w-64 h-64"></div>
+
+                    <!-- EN Credentials -->
+                    <div data-lang-en>
+                        <h2 class="text-2xl font-bold mb-6 flex items-center gap-3 relative z-10">
+                            <i data-lucide="shield-alert" class="text-yellow-400"></i>
+                            Default Admin Credentials
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-6 relative z-10">
+                            <div>
+                                <label class="text-slate-400 text-sm block mb-1">Email</label>
+                                <div class="bg-white/10 p-3 rounded-lg font-mono select-all">admin@eightyfive.com</div>
+                            </div>
+                            <div>
+                                <label class="text-slate-400 text-sm block mb-1">Password</label>
+                                <div class="bg-white/10 p-3 rounded-lg font-mono select-all">admin123</div>
+                            </div>
+                        </div>
+                        <div
+                            class="mt-6 flex items-start gap-3 bg-yellow-500/20 border border-yellow-500/30 p-4 rounded-xl relative z-10">
+                            <i data-lucide="alert-triangle" class="text-yellow-400 shrink-0 mt-0.5"></i>
+                            <p class="text-yellow-200 text-sm">
+                                <strong>IMPORTANT:</strong> Change the admin password immediately after first login to
+                                secure your application.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ID Credentials -->
+                    <div data-lang-id style="display: none;">
+                        <h2 class="text-2xl font-bold mb-6 flex items-center gap-3 relative z-10">
+                            <i data-lucide="shield-alert" class="text-yellow-400"></i>
+                            Kredensial Admin Bawaan
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-6 relative z-10">
+                            <div>
+                                <label class="text-slate-400 text-sm block mb-1">Email</label>
+                                <div class="bg-white/10 p-3 rounded-lg font-mono select-all">admin@eightyfive.com</div>
+                            </div>
+                            <div>
+                                <label class="text-slate-400 text-sm block mb-1">Password</label>
+                                <div class="bg-white/10 p-3 rounded-lg font-mono select-all">admin123</div>
+                            </div>
+                        </div>
+                        <div
+                            class="mt-6 flex items-start gap-3 bg-yellow-500/20 border border-yellow-500/30 p-4 rounded-xl relative z-10">
+                            <i data-lucide="alert-triangle" class="text-yellow-400 shrink-0 mt-0.5"></i>
+                            <p class="text-yellow-200 text-sm">
+                                <strong>PENTING:</strong> Segera ganti password admin setelah login pertama untuk
+                                mengamankan aplikasi Anda.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Project Structure -->
+            <section id="structure" class="fade-in section-padding">
+                <h2 class="text-3xl font-bold text-slate-900 mb-6" data-i18n="nav_structure">Project Structure</h2>
+                <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                    <pre class="text-sm font-mono text-slate-600 leading-relaxed overflow-x-auto whitespace-pre">application/
+├── controllers/
+│   ├── Home.php          <span class="text-gray-400"># Homepage controller</span>
+│   ├── Shop.php          <span class="text-gray-400"># Shop & product detail</span>
+│   ├── Cart.php          <span class="text-gray-400"># Shopping cart</span>
+│   ├── Checkout.php      <span class="text-gray-400"># Checkout process</span>
+│   ├── Auth.php          <span class="text-gray-400"># Authentication</span>
+│   └── admin/            <span class="text-gray-400"># Admin controllers</span>
+├── models/
+│   ├── ProductModel.php
+│   ├── CategoryModel.php
+│   └── ...
+└── views/
+    ├── frontend/         <span class="text-gray-400"># Frontend views</span>
+    ├── backend/          <span class="text-gray-400"># Admin views</span>
+    └── layouts/          <span class="text-gray-400"># Layout templates</span>
+
+assets/
+├── css/
+├── js/
+└── images/</pre>
+                </div>
+            </section>
+
+            <!-- Usage -->
+            <section id="usage" class="fade-in section-padding">
+                <h2 class="text-3xl font-bold text-slate-900 mb-8">Usage Guide</h2>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-gray-200 hover:border-brand-300 transition-colors group">
+                        <div
+                            class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                            <i data-lucide="plus-circle" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Adding Products</h3>
+                        <ol class="list-decimal list-inside text-sm text-slate-600 space-y-2">
+                            <li>Login as admin</li>
+                            <li>Go to Products → Add New</li>
+                            <li>Fill details & save</li>
+                            <li>Add variants (color/size)</li>
+                        </ol>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-gray-200 hover:border-brand-300 transition-colors group">
+                        <div
+                            class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center mb-4 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Frontend Shopping</h3>
+                        <ol class="list-decimal list-inside text-sm text-slate-600 space-y-2">
+                            <li>Browse products</li>
+                            <li>Select options & Add to cart</li>
+                            <li>Login/Register</li>
+                            <li>Checkout & Pay</li>
+                        </ol>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div
+                        class="bg-white p-6 rounded-2xl border border-gray-200 hover:border-brand-300 transition-colors group">
+                        <div
+                            class="w-12 h-12 bg-green-50 text-green-600 rounded-xl flex items-center justify-center mb-4 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                            <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Managing Orders</h3>
+                        <ol class="list-decimal list-inside text-sm text-slate-600 space-y-2">
+                            <li>Go to Admin → Orders</li>
+                            <li>View order details</li>
+                            <li>Update status (paid, shipped...)</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-gray-100">
+
+            <!-- Modern Footer Setup -->
+            <section id="footer-setup" class="fade-in section-padding">
+                <h2 class="text-3xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                    <i data-lucide="layout-template" class="text-brand-500"></i>
+                    Modern Footer Setup
+                </h2>
+
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Features</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-xl border border-gray-100">
+                                <h4 class="font-bold text-slate-700 flex items-center gap-2 mb-2"><i data-lucide="phone"
+                                        class="w-4 h-4 text-green-500"></i> Contact Us</h4>
+                                <ul class="text-sm text-slate-600 space-y-1">
+                                    <li>Email & WhatsApp integration</li>
+                                    <li>Green accent colors (#90EE90)</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-gray-100">
+                                <h4 class="font-bold text-slate-700 flex items-center gap-2 mb-2"><i
+                                        data-lucide="share-2" class="w-4 h-4 text-blue-500"></i> Connect</h4>
+                                <ul class="text-sm text-slate-600 space-y-1">
+                                    <li>Instagram, TikTok, YouTube links</li>
+                                    <li>Hover effects for social icons</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-gray-100">
+                                <h4 class="font-bold text-slate-700 flex items-center gap-2 mb-2"><i
+                                        data-lucide="credit-card" class="w-4 h-4 text-purple-500"></i> Payments &
+                                    Shipping</h4>
+                                <ul class="text-sm text-slate-600 space-y-1">
+                                    <li>13 Payment methods displayed</li>
+                                    <li>5 Shipping couriers displayed</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-gray-100">
+                                <h4 class="font-bold text-slate-700 flex items-center gap-2 mb-2"><i
+                                        data-lucide="message-circle" class="w-4 h-4 text-green-500"></i> WhatsApp
+                                    Float</h4>
+                                <ul class="text-sm text-slate-600 space-y-1">
+                                    <li>Fixed floating button</li>
+                                    <li>Direct link with hover animation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Customization</h3>
+                        <p class="text-slate-600 mb-4">Edit <code
+                                class="bg-gray-100 px-2 py-1 rounded">application/views/layouts/footer.php</code> to
+                            update content.</p>
+
+                        <div class="space-y-4">
+                            <div>
+                                <p class="font-medium text-sm text-slate-700 mb-2">Change Contact Info:</p>
+                                <pre class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-sm"><code class="language-html">&lt;!-- Email --&gt;
+&lt;a href="mailto:your-email@domain.com"&gt;your-email@domain.com&lt;/a&gt;
+
+&lt;!-- WhatsApp --&gt;
+&lt;a href="https://wa.me/6281234567890" target="_blank"&gt;+62 812-3456-7890&lt;/a&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Highlights & Collections -->
+            <section id="highlights-collections" class="fade-in section-padding">
+                <h2 class="text-3xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                    <i data-lucide="grid" class="text-brand-500"></i>
+                    Highlights & Collections
+                </h2>
+
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Image Structure</h3>
+                    <p class="text-slate-600 mb-4">Create the following folder structure in <code
+                            class="bg-gray-100 px-2 py-1 rounded">assets/images/</code>:</p>
+                    <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                        <pre class="text-sm font-mono text-slate-600 leading-relaxed overflow-x-auto whitespace-pre">assets/images/
+├── highlights/          <span class="text-gray-400"># 600x800px (3:4 ratio)</span>
+│   ├── tshirt-highlight.jpg
+│   ├── hoodie-highlight.jpg
+│   └── ...
+└── collections/         <span class="text-gray-400"># 600x800px (Lifestyle style)</span>
+    ├── urban-essentials.jpg
+    └── ...</pre>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Adding Highlights</h3>
+                        <p class="text-slate-600 text-sm mb-2">Edit <code
+                                class="bg-gray-100 px-1 rounded">views/frontend/home.php</code>:</p>
+                        <pre class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-xs"><code class="language-php">&lt;div class="col-6 col-md-3"&gt;
+    &lt;a href="&lt;?php echo base_url('shop?category=name'); ?&gt;" class="highlight-card"&gt;
+        &lt;div class="highlight-image-wrapper"&gt;
+            &lt;img src="path/to/image.jpg" ... &gt;
+            &lt;div class="highlight-overlay"&gt;
+                &lt;span class="highlight-label"&gt;NAME&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/a&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Adding Collections</h3>
+                        <p class="text-slate-600 text-sm mb-2">Edit <code
+                                class="bg-gray-100 px-1 rounded">views/frontend/home.php</code>:</p>
+                        <pre class="bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto text-xs"><code class="language-php">&lt;div class="collection-item"&gt;
+    &lt;a href="..." class="collection-link"&gt;
+        &lt;!-- Image and Content --&gt;
+        &lt;h3&gt;COLLECTION NAME&lt;/h3&gt;
+        &lt;p&gt;Description...&lt;/p&gt;
+    &lt;/a&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slider Guide -->
+            <section id="slider-guide" class="fade-in section-padding">
+                <h2 class="text-3xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                    <i data-lucide="gallery-horizontal" class="text-brand-500"></i>
+                    Horizontal Auto Slider
+                </h2>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-indigo-900 mb-2">Key Features</h4>
+                            <ul class="space-y-2 text-indigo-800 text-sm">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Auto
+                                    slide (4s interval)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i>
+                                    Infinite loop</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i>
+                                    Circular nav buttons</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i>
+                                    Touch swipe support</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-indigo-900 mb-2">Configuration</h4>
+                            <ul class="space-y-2 text-indigo-800 text-sm">
+                                <li class="flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4"></i>
+                                    Interval: Edit <code>assets/js/main.js</code></li>
+                                <li class="flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4"></i>
+                                    Slide Width: Edit <code>style.css</code> (default 280px)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Wishlist & Currency -->
+            <section id="wishlist-currency" class="fade-in section-padding">
+                <h2 class="text-3xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                    <i data-lucide="heart" class="text-brand-500"></i>
+                    Wishlist & Multi-Currency
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Wishlist Feature</h3>
+                        <div class="bg-white border border-gray-200 rounded-xl p-6">
+                            <ol class="list-decimal list-inside space-y-3 text-slate-600 text-sm">
+                                <li>Import <code
+                                        class="text-pink-600 bg-pink-50 px-1 rounded">database_wishlist.sql</code>
+                                </li>
+                                <li>User must be logged in to use</li>
+                                <li>Click heart icon on product card</li>
+                                <li>View wishlist via header icon</li>
+                            </ol>
+                            <div class="mt-4 p-3 bg-gray-50 rounded-lg text-xs text-slate-500">
+                                <strong>Files:</strong> Wishlist.php, WishlistModel.php
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Multi-Currency</h3>
+                        <div class="bg-white border border-gray-200 rounded-xl p-6">
+                            <ul class="space-y-3 text-slate-600 text-sm">
+                                <li class="flex items-center gap-2"><span class="font-bold">Supported:</span> IDR,
+                                    USD, SGD, MYR</li>
+                                <li class="flex items-center gap-2"><span class="font-bold">Base:</span> IDR
+                                    (Indonesian Rupiah)</li>
+                                <li class="flex items-center gap-2"><span class="font-bold">Storage:</span>
+                                    LocalStorage (Persistent)</li>
+                            </ul>
+                            <div class="mt-4">
+                                <p class="text-xs font-bold text-slate-700 mb-1">Update Rates (assets/js/main.js):
+                                </p>
+                                <pre class="bg-slate-900 text-slate-200 p-2 rounded-lg text-xs">const currencyRates = {
+    'IDR': 1,
+    'USD': 0.000064,
+    // ...
+};</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Performance -->
+            <section id="performance" class="fade-in section-padding">
+                <h2 class="text-3xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                    <i data-lucide="zap" class="text-brand-500"></i>
+                    Performance Optimization
+                </h2>
+
+                <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden mb-8">
+                    <div class="p-6 border-b border-gray-100 bg-green-50">
+                        <h3 class="font-bold text-green-800 flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            Optimization Results
+                        </h3>
+                    </div>
+                    <div class="p-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div>
+                            <div class="text-3xl font-bold text-slate-900">1-2s</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wide">Load Time</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-slate-900">Low</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wide">CPU Usage</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-slate-900">Lazy</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wide">Image Loading</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-slate-900">Debounce</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-wide">Events</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-white p-4 rounded-xl border border-gray-100">
+                        <h4 class="font-bold text-slate-800 mb-2">Applied Optimizations</h4>
+                        <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
+                            <li><strong>Lazy Loading:</strong> Added <code
+                                    class="bg-gray-100 text-xs px-1">loading="lazy"</code> to images.</li>
+                            <li><strong>Delayed Wishlist Check:</strong> Wrapped in <code
+                                    class="bg-gray-100 text-xs px-1">setTimeout</code> to unblock initial load.</li>
+                            <li><strong>Smart Currency:</strong> Skip conversion logic for default currency.</li>
+                            <li><strong>Debounced Scroll:</strong> Reduced event firing frequency for slider.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Troubleshooting -->
+            <section id="troubleshooting" class="fade-in section-padding">
+                <h2 class="text-3xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                    <i data-lucide="help-circle" class="text-brand-500"></i>
+                    Troubleshooting
+                </h2>
+
+                <div class="space-y-4">
+                    <div class="bg-red-50 border border-red-100 rounded-xl p-5">
+                        <h4 class="font-bold text-red-800 mb-2">404 Page Not Found</h4>
+                        <ul class="list-disc list-inside text-sm text-red-700 space-y-1">
+                            <li>Check if <code class="bg-white/50 px-1 rounded">.htaccess</code> exists in root.
+                            </li>
+                            <li>Verify <code class="bg-white/50 px-1 rounded">mod_rewrite</code> is enabled in
+                                Apache.</li>
+                            <li>Try setting base URL manually in config.php.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-yellow-50 border border-yellow-100 rounded-xl p-5">
+                        <h4 class="font-bold text-yellow-800 mb-2">Database Connection Error</h4>
+                        <ul class="list-disc list-inside text-sm text-yellow-700 space-y-1">
+                            <li>Verify MySQL is running.</li>
+                            <li>Check credentials in <code class="bg-white/50 px-1 rounded">database.php</code>.
+                            </li>
+                            <li>Ensure database <code class="bg-white/50 px-1 rounded">eightyfive_shop</code>
+                                exists.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-100 rounded-xl p-5">
+                        <h4 class="font-bold text-blue-800 mb-2">Images Not Showing</h4>
+                        <ul class="list-disc list-inside text-sm text-blue-700 space-y-1">
+                            <li>Check directory permissions.</li>
+                            <li>Confirm <code class="bg-white/50 px-1 rounded">base_url</code> configuration.</li>
+                            <li>Verify image paths in database.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Roadmap/Todo -->
+            <section id="roadmap" class="fade-in section-padding">
+                <h2 class="text-3xl font-bold text-slate-900 mb-6">Future Enhancements</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3 text-slate-500">
+                            <i data-lucide="circle" class="w-4 h-4"></i> Image upload functionality
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-500">
+                            <i data-lucide="circle" class="w-4 h-4"></i> Payment gateway integration
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-500">
+                            <i data-lucide="circle" class="w-4 h-4"></i> Email notifications
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-500">
+                            <i data-lucide="circle" class="w-4 h-4"></i> Product reviews
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-500">
+                            <i data-lucide="circle" class="w-4 h-4"></i> Wishlist functionality
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-500">
+                            <i data-lucide="circle" class="w-4 h-4"></i> Multi-language support
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security -->
+            <section id="security" class="fade-in section-padding">
+                <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i data-lucide="lock" class="w-5 h-5 text-brand-600"></i> Security Notes
+                </h2>
+                <ul
+                    class="list-disc list-inside space-y-2 text-slate-600 bg-red-50 p-6 rounded-xl border border-red-100">
+                    <li>Change default admin password</li>
+                    <li>Set proper file permissions (avoid 777 in production)</li>
+                    <li>Use HTTPS in production</li>
+                    <li>Enable CSRF protection in <code class="text-red-600 bg-red-100 px-1 rounded">config.php</code>
+                    </li>
+                    <li>Sanitize all user inputs</li>
+                </ul>
+            </section>
+
+            <hr class="border-gray-100">
+
+            <!-- Support & Footer -->
+            <section id="support" class="fade-in py-8">
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-2">Support & Issues</h3>
+                        <p class="text-slate-600 text-sm">
+                            For CodeIgniter specific issues, please refer to the
+                            <a href="https://codeigniter.com/userguide3/"
+                                class="text-brand-600 hover:underline">Official
+                                Documentation</a>.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-2">License</h3>
+                        <p class="text-slate-600 text-sm">
+                            This project is open-source and available for educational purposes.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-center pt-8 border-t border-gray-100 text-slate-400 text-sm">
+                    <p class="mb-2">Built with CodeIgniter 3 • Bootstrap 5 • Icons by Bootstrap Icons</p>
+                    <p class="font-mono text-xs">Raaster code! 🚀</p>
+                </div>
+            </section>
+
+    </div>
+    </main>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
